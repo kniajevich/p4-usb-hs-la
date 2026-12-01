@@ -1,0 +1,19 @@
+name: Host Logic Analyzer Check
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and run host logic analyzer test
+        run: |
+          mkdir -p build
+          g++ -std=c++17 -O2 -Wall -Wextra -Werror -Isrc tests/test_la_host.cpp -o build/test_la_host
+          ./build/test_la_host
+          ls -lh /tmp/capture_test.sr
