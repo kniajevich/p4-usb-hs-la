@@ -8,11 +8,11 @@
 int main() {
     using namespace p4_la;
 
-    // Generate 1024 samples of 4-channel digital data (D0 = toggle, D1 = pulse)
+    // Generate 1024 samples with multi-sample intervals so RLE compresses well
     std::vector<uint8_t> raw(1024, 0x00);
     for (size_t i = 0; i < raw.size(); ++i) {
-        uint8_t d0 = static_cast<uint8_t>(i & 1u);
-        uint8_t d1 = static_cast<uint8_t>(((i % 64) < 8) ? 0x02u : 0x00u);
+        uint8_t d0 = static_cast<uint8_t>(((i % 32) < 16) ? 0x01u : 0x00u);
+        uint8_t d1 = static_cast<uint8_t>(((i % 128) < 16) ? 0x02u : 0x00u);
         raw[i] = static_cast<uint8_t>(d0 | d1);
     }
 
